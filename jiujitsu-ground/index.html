@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주짓수 그라운드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a dojo's website, confident and calm, like the room before class
+   IDEA the mat at night under one spotlight; the belt is the ruler that runs through the page
+   PICTURE the looping grappling film (takedown, guard, pass, mount) as a wide cinematic band
+   COLOUR charcoal mat ground, off-white gi ink, coral red accent, belt colours only on the belt
+   TYPE Noto Sans KR 900 display + 400 text, Barlow Condensed for times and figures
+   LAYOUT laptop: title row over a full-bleed film band; phone: title, film, buttons, then sections stack */
+:root{color-scheme:dark;--bg:#111113;--mat:#18181b;--line:#2a2a2f;--ink:#f2efe9;--mute:#a9a49b;--red:#d7263d;--red2:#ff4d63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.num{font-family:"Barlow Condensed","DIN Condensed",sans-serif;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+h2{font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.lead{color:var(--mute);max-width:60ch;font-size:17px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px;white-space:nowrap}
+.mark{flex:none;width:34px;height:34px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--mat)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#4a4a52}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,.links a:focus-visible,.day:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+
+/* hero */
+.hero{padding:clamp(36px,5vw,72px) max(5vw,16px) 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{margin:0;font-weight:900;font-size:clamp(52px,9vw,112px);line-height:1;letter-spacing:-.04em}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:0 0 20px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.film{position:relative;height:clamp(260px,42vw,560px);background:#0d0d0f;overflow:hidden;border-block:1px solid var(--line)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.film .tag{position:absolute;left:max(5vw,16px);bottom:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(17,17,19,.78);border:1px solid #3a3a40;border-radius:999px;padding:5px 13px;font-size:14px;color:var(--ink);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.facts div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1}
+.facts span{color:var(--mute);font-size:14px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.pillars{display:grid;gap:0;border-top:1px solid var(--line)}
+.pillars div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.pillars .num{font-size:30px;color:var(--red2);line-height:1.1}
+.pillars p{color:var(--mute);margin:0}
+
+/* programs */
+.programs{background:var(--mat)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.prog{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.prog .who{color:var(--mute);font-size:14px}
+.prog p{color:var(--mute);font-size:15px;flex:1}
+.prog ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+.mini{height:8px;border-radius:4px;margin-bottom:10px;display:flex;overflow:hidden;width:96px}
+.mini i{flex:1}
+
+/* schedule */
+.sched .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px;align-items:start}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.day{min-width:52px;min-height:46px;border-radius:10px;border:1px solid #3a3a40;background:transparent;color:var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.day[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row .num{font-size:34px;line-height:1;white-space:nowrap}
+.row small{display:block;color:var(--mute);font-size:14px}
+.lvl{font-size:13px;border:1px solid #44444b;border-radius:999px;padding:3px 10px;white-space:nowrap;color:var(--mute)}
+.lvl.k{border-color:#2f6fd0;color:#8fb4ff}
+.lvl.n{border-color:var(--red);color:#ff8d9c}
+.empty{padding:28px 0;color:var(--mute)}
+
+/* video */
+.watch .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+.watch video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;border:1px solid var(--line)}
+.steps{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps .num{color:var(--red2);font-size:22px;line-height:1.2}
+.steps span{color:var(--mute);font-size:15px}
+
+/* belts */
+.belts{background:var(--mat)}
+.beltbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:28px}
+.belt{display:flex;flex-direction:column;gap:10px}
+.strip{height:34px;border-radius:6px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.18)}
+.strip::after{content:"";position:absolute;right:12%;top:0;bottom:0;width:22%;background:#1b1b1d}
+.strip.bk::after{background:var(--red)}
+.strip.w{background:#efede6}.strip.b{background:#245cc4}.strip.p{background:#7034a0}.strip.br{background:#7a4826}.strip.bk{background:#26262a;outline:1px solid #45454c}
+.belt h3{margin:0}
+.belt .num{color:var(--mute);font-size:20px;white-space:nowrap}
+.belt p{color:var(--mute);font-size:14px;margin:0}
+.note{color:var(--mute);font-size:14px;margin-top:20px}
+
+/* price */
+.ptable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.price{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.price.hi{border-color:var(--red);background:linear-gradient(180deg,rgba(215,38,61,.12),transparent 70%)}
+.price .num{font-size:44px;line-height:1.1;white-space:nowrap}
+.price .num small{font-size:20px;color:var(--mute)}
+.price p{color:var(--mute);font-size:15px;margin:6px 0 0}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:700 28px "Barlow Condensed",sans-serif;color:var(--red2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:16px;margin:0}
+
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.contact h2{color:#fff}
+.contact .lead{color:#ffe3e7}
+.info{display:grid;gap:14px;margin-top:22px}
+.info div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;font-size:16px}
+.info b{color:#ffd0d6;font-weight:500}
+form{background:#fff;color:#141416;border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form h3{font-size:22px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+input,select{font:16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 14px;border:1.5px solid #c9c6c0;border-radius:10px;background:#fff;color:#141416;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+form .btn{width:100%}
+.ok{background:#f3f7f0;border:1px solid #b6d3a8;border-radius:10px;padding:14px;font-size:15px;color:#24401a}
+.err{color:#b3132a;font-size:14px;min-height:1em}
+
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:900px){
+.hero .wrap,.about .wrap,.sched .wrap,.watch .wrap,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts div:nth-child(2){border-right:0}
+.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.beltbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:20px 10px}
+}
+@media(max-width:600px){
+nav .btn{display:none}
+nav .wrap{flex-wrap:wrap;gap:2px 12px;padding-bottom:4px}
+.links{margin-left:-8px;width:calc(100% + 8px)}
+.film .tag{display:none}
+.links a{padding:10px 8px;font-size:14px}
+.film{height:240px}
+.film video{object-position:58% 80%}
+.row{grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.row .lvl{grid-column:2;justify-self:start}
+.row .num{font-size:28px}
+.pillars div{grid-template-columns:minmax(0,1fr);gap:4px}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">JG</span>주짓수 그라운드</a>
+    <div class="links">
+      <a href="#programs">프로그램</a><a href="#schedule">시간표</a><a href="#video">영상</a><a href="#belts">벨트</a><a href="#price">요금</a><a href="#contact">오시는 길</a>
+    </div>
+    <a class="btn" href="#contact">체험 신청</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>주짓수<br>그라운드</h1>
+    <div>
+      <p class="sub">넘어지는 법부터 다시 일어서는 법까지. 처음 오는 사람도 오늘 바로 매트 위에 설 수 있는 도장입니다.</p>
+      <div class="cta"><a class="btn" href="#contact">무료 체험 수업 신청</a><a class="btn ghost" href="#schedule">시간표 보기</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="film" aria-label="주짓수 루프 영상">
+  <video id="loop" src="media/ground-loop.mp4" poster="media/ground-loop-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="tag"><span class="chip">테이크다운</span><span class="chip">가드</span><span class="chip">패스</span><span class="chip">마운트</span></div>
+</section>
+
+<div class="facts">
+  <div><b class="num">6</b><span>요일 운영 · 월–토</span></div>
+  <div><b class="num">30</b><span>주간 정규 수업</span></div>
+  <div><b class="num">7+</b><span>세부터 키즈반</span></div>
+  <div><b class="num">1:1</b><span>첫 수업 코치 전담</span></div>
+</div>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>힘보다 기술, 승리보다 꾸준함</h2>
+      <p class="lead">주짓수는 상대를 다치게 하지 않고 제압하는 무술입니다. 작은 사람도 큰 사람을 다룰 수 있는 지렛대와 타이밍을 배우고, 매일의 스파링 속에서 몸과 마음이 단단해집니다.</p>
+      <p class="lead">그라운드는 경쟁보다 안전을 먼저 생각합니다. 모든 수업은 낙법과 기본기에서 시작하고, 스파링 상대와 강도는 코치가 직접 맞춰 줍니다.</p>
+    </div>
+    <div class="pillars">
+      <div><span class="num">안전</span><p>탭은 언제나 존중됩니다. 위험한 기술은 레벨에 맞춰 단계적으로 배웁니다.</p></div>
+      <div><span class="num">기본기</span><p>엘보-니 이스케이프, 브릿지, 새우빼기. 매 수업 10분은 움직임 드릴입니다.</p></div>
+      <div><span class="num">스파링</span><p>배운 기술을 바로 써 보는 라이브 롤링으로 수업을 마무리합니다.</p></div>
+      <div><span class="num">커뮤니티</span><p>매주 토요일 오픈매트. 다른 반, 다른 도장 사람들과도 함께 굴러요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band programs" id="programs">
+  <div class="wrap">
+    <h2>나에게 맞는 수업</h2>
+    <p class="lead">레벨과 나이에 따라 반을 나눴습니다. 어느 반이 맞을지 모르겠다면 체험 수업에서 코치와 함께 정하면 됩니다.</p>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<section class="band sched" id="schedule">
+  <div class="wrap">
+    <div>
+      <h2>주간 시간표</h2>
+      <p class="lead">평일 아침·점심·저녁, 토요일 오전. 회원권 하나로 모든 성인 정규 수업에 참여할 수 있습니다.</p>
+      <div class="days" role="tablist" aria-label="요일 선택" id="days"></div>
+    </div>
+    <div>
+      <div class="rows" id="rows" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band watch" id="video">
+  <div class="wrap">
+    <video src="media/ground-promo.mp4" poster="media/ground-promo-poster.jpg" controls playsinline preload="metadata"></video>
+    <div>
+      <h2>14초로 보는 한 판</h2>
+      <p class="lead">서서 시작해 바닥에서 끝나는 주짓수의 기본 흐름입니다. 첫 달 수업에서 이 네 단계를 모두 배웁니다.</p>
+      <ol class="steps">
+        <li><b class="num">TD</b><div><b>테이크다운</b><br><span>그립을 잡고 레벨을 낮춰 상대를 바닥으로</span></div></li>
+        <li><b class="num">GD</b><div><b>가드</b><br><span>등을 대고도 다리로 상대를 통제하는 자세</span></div></li>
+        <li><b class="num">PS</b><div><b>가드 패스</b><br><span>다리를 지나 상대의 옆이나 위로 이동</span></div></li>
+        <li><b class="num">MT</b><div><b>마운트</b><br><span>가장 유리한 상위 포지션, 서브미션의 시작</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band belts" id="belts">
+  <div class="wrap">
+    <h2>화이트에서 블랙까지</h2>
+    <p class="lead">성인 벨트는 다섯 단계, 각 벨트마다 네 개의 그랄(줄)이 있습니다. 승급은 출석과 기술 이해도, 스파링을 함께 보고 코치진이 결정합니다.</p>
+    <div class="beltbar" id="beltbar"></div>
+    <p class="note">기간은 주 3회 수련 기준의 대략적인 값이며 사람마다 다릅니다. 키즈는 그레이·옐로·오렌지·그린 벨트 체계를 따릅니다.</p>
+  </div>
+</section>
+
+<section class="band" id="price">
+  <div class="wrap">
+    <h2>회원권</h2>
+    <p class="lead">도복은 첫 등록 시 대여해 드립니다. 가족 2인 이상 등록 시 각 10% 할인.</p>
+    <div class="ptable" id="ptable"></div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>처음이라면 궁금한 것들</h2>
+      <p class="lead">더 궁금한 점은 전화나 방문으로 편하게 물어보세요.</p>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>첫 수업은 무료입니다</h2>
+      <p class="lead">편한 운동복만 챙겨 오세요. 도복과 샤워 시설은 도장에 준비되어 있습니다.</p>
+      <div class="info">
+        <div><b>주소</b><span>서울 마포구 양화로 123, 지하 1층</span></div>
+        <div><b>전화</b><span><a href="tel:025550123">02-555-0123</a></span></div>
+        <div><b>운영</b><span>월–금 06:30–22:30 · 토 10:00–14:00 · 일 휴관</span></div>
+        <div><b>주차</b><span>건물 지하 주차장 2시간 무료</span></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>체험 수업 신청</h3>
+      <div class="two">
+        <label for="f-name">이름<input id="f-name" autocomplete="name" required></label>
+        <label for="f-phone">연락처<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+      </div>
+      <div class="two">
+        <label for="f-prog">희망 수업<select id="f-prog"></select></label>
+        <label for="f-day">희망 요일<select id="f-day"></select></label>
+      </div>
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit">신청 내용 확인</button>
+      <div id="done" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 주짓수 그라운드 · Jiu-Jitsu Ground</span>
+    <span>주소·연락처·시간표·요금은 예시이며 실제 정보로 바꿔 사용하세요.</span>
+  </div>
+</footer>
+
+<script>
+{
+const BELT = ["#efede6","#245cc4","#7034a0","#7a4826","#26262a"];
+const PROGS = [
+  {n:"성인 기초반", who:"주짓수가 처음인 성인", c:[0], d:"낙법, 기본 포지션, 이스케이프를 4주 커리큘럼으로 반복합니다. 스파링은 코치가 정한 포지션 드릴로 시작해요.", l:["4주 순환 커리큘럼","포지션 스파링 위주"]},
+  {n:"성인 정규반", who:"화이트 2그랄 이상", c:[0,1,2], d:"주제별 기술 연결과 라이브 스파링. 가드, 패스, 서브미션을 주 단위 테마로 깊게 다룹니다.", l:["주간 테마 커리큘럼","20분 라이브 롤링"]},
+  {n:"노기", who:"도복 없이 하는 그래플링", c:[4], d:"래시가드와 반바지로 수련합니다. 레슬링 테이크다운과 레그락 기초까지.", l:["테이크다운 중점","블루 벨트 이상 레그락"]},
+  {n:"키즈반", who:"7–13세", c:[0,1], d:"놀이처럼 배우는 균형과 낙법, 그리고 존중. 학년별로 나눠 수업합니다.", l:["보호자 참관 가능","분기별 승급 심사"]},
+];
+const DAYS = ["월","화","수","목","금","토"];
+const A = (t,n,s,k="") => ({t,n,s,k});
+const WEEK = {
+  "월":[A("07:00","성인 정규반","60분 · 아침"),A("12:10","점심 기초반","50분"),A("16:30","키즈반","7–9세 · 50분","k"),A("17:30","키즈반","10–13세 · 50분","k"),A("19:30","성인 기초반","70분"),A("21:00","성인 정규반","90분")],
+  "화":[A("07:00","성인 정규반","60분 · 아침"),A("12:10","노기","50분","n"),A("16:30","키즈반","7–9세 · 50분","k"),A("19:30","성인 정규반","90분"),A("21:00","노기","70분","n")],
+  "수":[A("07:00","성인 정규반","60분 · 아침"),A("12:10","점심 기초반","50분"),A("16:30","키즈반","7–9세 · 50분","k"),A("17:30","키즈반","10–13세 · 50분","k"),A("19:30","성인 기초반","70분"),A("21:00","성인 정규반","90분")],
+  "목":[A("07:00","성인 정규반","60분 · 아침"),A("12:10","노기","50분","n"),A("16:30","키즈반","7–9세 · 50분","k"),A("19:30","성인 정규반","90분"),A("21:00","노기","70분","n")],
+  "금":[A("07:00","성인 정규반","60분 · 아침"),A("12:10","점심 기초반","50분"),A("17:30","키즈반","10–13세 · 50분","k"),A("19:30","성인 기초반","70분"),A("21:00","스파링 데이","90분 · 전 레벨")],
+  "토":[A("10:00","키즈반","전 연령 · 60분","k"),A("11:00","성인 정규반","90분"),A("12:30","오픈매트","자유 스파링 · 90분")]
+};
+const LV = {k:"키즈", n:"노기", "":"도복"};
+const BELTS = [
+  {c:"w", n:"화이트", y:"약 1–2년", d:"낙법, 포지션 이름, 이스케이프. 살아남는 법을 배웁니다."},
+  {c:"b", n:"블루", y:"약 2–3년", d:"모든 포지션에서 기본 공격과 방어를 연결합니다."},
+  {c:"p", n:"퍼플", y:"약 2–3년", d:"자기만의 게임이 생기고, 후배를 가르치기 시작합니다."},
+  {c:"br", n:"브라운", y:"약 1–2년", d:"기술을 다듬고 빈틈을 줄이는 단계입니다."},
+  {c:"bk", n:"블랙", y:"평생", d:"끝이 아니라 새로운 시작. 그랄은 수년 단위로 더해집니다."}
+];
+const PRICES = [
+  {n:"1개월", p:"180,000", u:"원", d:"성인 정규·기초·노기 무제한"},
+  {n:"3개월", p:"480,000", u:"원", d:"월 160,000원 꼴 · 도복 1벌 증정", hi:1},
+  {n:"키즈 1개월", p:"150,000", u:"원", d:"주 2–3회 · 분기별 승급 심사 포함"},
+  {n:"1회 이용권", p:"25,000", u:"원", d:"여행 중인 수련자 오픈매트 참여"}
+];
+const FAQS = [
+  ["운동을 전혀 안 해 봤는데 괜찮을까요?","대부분의 회원이 운동 초보로 시작했습니다. 기초반은 체력보다 움직임을 먼저 가르치고, 몸이 적응할 때까지 스파링 강도를 낮춰 진행합니다."],
+  ["다치지 않을까 걱정돼요.","주짓수는 타격이 없고, 관절기나 조르기가 들어오면 손으로 매트나 상대를 두드리는 ‘탭’으로 언제든 멈출 수 있습니다. 처음 몇 주는 코치가 스파링 파트너를 직접 정해 드립니다."],
+  ["체험 수업에는 뭘 가져가나요?","편한 운동복(긴 바지 추천)과 물, 수건이면 충분합니다. 도복은 대여해 드리고, 손발톱은 짧게 정리하고 와 주세요."],
+  ["여성 회원도 있나요?","전체 회원의 약 30%가 여성이며, 원하시면 첫 달 동안 여성 회원과 우선 파트너가 되도록 배정해 드립니다."],
+  ["대회에 꼭 나가야 하나요?","아닙니다. 대회는 원하는 분들만 준비하며, 그 경우 별도 대회 준비 스파링에 참여할 수 있습니다."]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("plist").innerHTML = PROGS.map(p => `
+  <article class="prog"><div class="mini">${p.c.map(i=>`<i style="background:${BELT[i]}"></i>`).join("")}</div>
+  <h3>${p.n}</h3><span class="who">${p.who}</span><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+
+document.getElementById("beltbar").innerHTML = BELTS.map(b => `
+  <div class="belt"><div class="strip ${b.c}" aria-hidden="true"></div><h3>${b.n}</h3><span class="num">${b.y}</span><p>${b.d}</p></div>`).join("");
+
+document.getElementById("ptable").innerHTML = PRICES.map(p => `
+  <div class="price${p.hi?" hi":""}"><h3>${p.n}</h3><span class="num">${p.p}<small> ${p.u}</small></span><p>${p.d}</p></div>`).join("");
+
+document.getElementById("faqs").innerHTML = FAQS.map((f,i) => `<details${i===0?" open":""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+const daysEl = document.getElementById("days"), rowsEl = document.getElementById("rows");
+const today = new Date().getDay();
+let cur = DAYS[today === 0 ? 0 : today - 1];
+function showDay(d){
+  cur = d;
+  daysEl.innerHTML = DAYS.map(x => `<button class="day" role="tab" id="day-${x}" aria-selected="${x===d}" data-d="${x}">${x}</button>`).join("");
+  const list = WEEK[d] || [];
+  rowsEl.innerHTML = list.length ? list.map(r => `<div class="row"><span class="num">${r.t}</span><div><b>${r.n}</b><small>${r.s}</small></div><span class="lvl ${r.k}">${LV[r.k]}</span></div>`).join("") : `<p class="empty">수업이 없는 날입니다.</p>`;
+}
+daysEl.addEventListener("click", e => { const b = e.target.closest(".day"); if (b) showDay(b.dataset.d); });
+daysEl.addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const i = (DAYS.indexOf(cur) + (e.key === "ArrowRight" ? 1 : DAYS.length - 1)) % DAYS.length;
+  showDay(DAYS[i]); document.getElementById("day-" + DAYS[i]).focus();
+});
+showDay(cur);
+
+const fProg = document.getElementById("f-prog"), fDay = document.getElementById("f-day");
+fProg.innerHTML = PROGS.map(p => `<option>${p.n}</option>`).join("") + `<option>아직 모르겠어요</option>`;
+fDay.innerHTML = DAYS.map(d => `<option>${d}요일</option>`).join("");
+const form = document.getElementById("form"), err = document.getElementById("err"), done = document.getElementById("done");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("f-name").value.trim(), phone = document.getElementById("f-phone").value.trim();
+  if (!name || phone.replace(/\D/g,"").length < 9) { err.textContent = "이름과 연락처(숫자 9자리 이상)를 입력해 주세요."; done.hidden = true; return; }
+  err.textContent = "";
+  done.hidden = false;
+  done.innerHTML = `<div class="ok"><b>${esc(name)}</b>님, ${esc(fDay.value)} ${esc(fProg.value)} 체험을 희망하셨어요. 이 페이지는 아직 신청을 전송하지 않으니, <b>02-555-0123</b>으로 전화 주시면 바로 예약해 드립니다.</div>`;
+});
+
+const loop = document.getElementById("loop");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { loop.removeAttribute("autoplay"); loop.pause(); }
+}
+</script>
+</body>
+</html>
